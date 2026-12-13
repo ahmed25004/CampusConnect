@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect | Discover Campus Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <span class="brand-icon">
+                <i class="bi bi-calendar-event" aria-hidden="true"></i>
+            </span>
+      CampusConnect
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavigation"
+            aria-controls="mainNavigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavigation">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#events">
+            <i class="bi bi-compass me-1"></i>
+            Explore
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#registrations">
+            <i class="bi bi-ticket-perforated me-1"></i>
+            My tickets
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#manage">
+            <i class="bi bi-grid me-1"></i>
+            Manage
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<section class="cc-hero">
+  <div class="container">
+    <div class="hero-content">
+
+            <span class="hero-label">
+                YOUR CAMPUS. YOUR COMMUNITY.
+            </span>
+
+      <h1 class="hero-title">
+        Discover. Connect.
+        <span>Participate.</span>
+      </h1>
+
+      <p class="hero-description">
+        Explore campus events, discover new opportunities,
+        and connect with your university community.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#events" class="btn hero-primary">
+          Explore events
+          <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+        <a href="#registrations" class="btn hero-secondary">
+          <i class="bi bi-ticket-perforated me-2"></i>
+          My tickets
+        </a>
+      </div>
+      <div class="hero-stats">
+
+        <div class="hero-stat">
+          <i class="bi bi-calendar-event"></i>
+          <span class="stat-value" id="stat-events">0</span>
+          <span class="stat-label">Campus events</span>
+        </div>
+
+        <div class="hero-stat">
+          <i class="bi bi-grid"></i>
+          <span class="stat-value" id="stat-categories">0</span>
+          <span class="stat-label">Categories</span>
+        </div>
+
+        <div class="hero-stat">
+          <i class="bi bi-ticket-perforated"></i>
+          <span class="stat-value" id="stat-registrations">0</span>
+          <span class="stat-label">Registrations</span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <main class="container py-4">
+    <section id="events" class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h3 mb-0">Explore events</h2>
+        <span id="events-message" class="small text-secondary" role="status"></span>
+      </div>
+      <p>Browse upcoming university events.</p>
+      <div id="successful-registration-message" class="alert alert-success d-none">
+        Registration Successful!
+      </div>
+      <div class="row mx-0 mb-4 event-filters">
+        <div class="col-12 col-md-5 mb-3">
+          <label for="search-input" class="form-label">
+            Search events
+          </label>
+
+          <div class="input-group">
+        <span class="input-group-text">
+            <i class="bi bi-search" aria-hidden="true"></i>
+        </span>
+
+            <input type="search"
+                   id="search-input"
+                   class="form-control"
+                   placeholder="Search by title, location or description">
+          </div>
+        </div>
+        <div class="col-12 col-md-3 mb-3">
+          <label for="select-category" class="form-label">
+            <i class="bi bi-grid me-1" aria-hidden="true"></i>
+            Category
+          </label>
+          <select id="select-category" class="form-select">
+            <option value="all-categories">All categories</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+          <label for="sort" class="form-label">
+            <i class="bi bi-arrow-down-up me-1" aria-hidden="true"></i>
+            Sort by
+          </label>
+          <select id="sort" class="form-select">
+            <option value="Date">Date (earliest first)</option>
+            <option value="Free-spaces">Number of free Spaces</option>
+            <option value="Title">Title (A-Z)</option>
+          </select>
+          </div>
+        <div class="col-12 filter-actions">
+          <button type="button"
+                  id="reset-filters"
+                  class="btn reset-filters-btn">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>
+            Reset filters
+          </button>
+        </div>
+      </div>
+      <div id="event-list" class="row g-3"></div>
+    </section>
+
+    <section id="registrations" class="mb-5">
+      <h2 class="h3">My tickets</h2>
+      <p>Manage the events you have registered for.</p>
+      <div id="registration-list"></div>
+    </section>
+
+    <section id="manage" class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h3 mb-0">Manage events</h2>
+        <button type="button" id="add-event-button" class="btn btn-primary">+ Add event</button>
+      </div>
+
+      <p class="text-secondary">
+        Create, edit and manage university events.
+      </p>
+
+      <div class="border rounded-3 shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 management-table">
+
+            <thead class="management-table-header">
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Capacity</th>
+              <th>Registered</th>
+              <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody id="manage-event-list"></tbody>
+
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+
+<footer class="cc-footer">
+  <div class="container">
+
+    <div class="cc-footer-main">
+
+      <div class="cc-footer-brand">
+                <span class="cc-footer-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </span>
+
+        <span>CampusConnect</span>
+      </div>
+
+      <p class="cc-footer-description">
+        Bringing campus communities together.
+        Discover events, connect with students and make
+        the most of your university experience.
+      </p>
+
+    </div>
+
+    <div class="cc-footer-bottom">
+      <span>© 2026 CampusConnect. All rights reserved.</span>
+      <span>Designed for university communities.</span>
+    </div>
+
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+
+<div class="modal fade cc-details-modal" id="modal"
+     tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content cc-modal-content">
+
+      <div class="modal-header cc-details-header">
+        <h5 class="modal-title" id="modalLabel">
+          Event details
+        </h5>
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close">
+        </button>
+      </div>
+
+      <div class="modal-body cc-details-body">
+      </div>
+
+      <div class="modal-footer cc-details-footer">
+        <button type="button"
+                class="btn cc-details-close"
+                data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade cc-register-modal" id="register-modal"
+     tabindex="-1" aria-labelledby="register-modal-label" aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content cc-register-content">
+
+      <div class="modal-header cc-register-header">
+        <div>
+                    <span class="cc-register-eyebrow">
+                        <i class="bi bi-ticket-perforated me-1"></i>
+                        EVENT REGISTRATION
+                    </span>
+
+          <h4 class="modal-title" id="register-modal-label">
+            Register for event
+          </h4>
+
+          <p class="cc-register-subtitle mb-0">
+            Complete the form below to reserve your place.
+          </p>
+        </div>
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close">
+        </button>
+      </div>
+
+      <div class="modal-body cc-register-body">
+
+        <div class="register-event-info">
+          <span class="register-event-label">YOU ARE REGISTERING FOR</span>
+          <h5 id="register-title" class="register-event-title"></h5>
+        </div>
+
+        <p class="register-description">
+          Please provide your details to complete your registration.
+        </p>
+
+        <div id="error-message"
+             class="alert alert-danger d-none register-error"
+             role="alert">
+          <i class="bi bi-exclamation-circle-fill me-2"></i>
+          This email is already registered to this event!
+        </div>
+
+        <form id="register-form" class="cc-register-form" novalidate>
+
+          <!-- Full name -->
+          <div class="mb-3">
+            <label for="contact-name" class="form-label">
+              Full name
+            </label>
+
+            <input type="text" id="contact-name"
+                   class="form-control"
+                   placeholder="Enter your full name"
+                   autocomplete="name" required>
+
+            <div class="invalid-feedback">
+              Please enter a valid full name.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="contact-email" class="form-label">
+              Email address
+            </label>
+
+            <input type="email" id="contact-email"
+                   class="form-control"
+                   placeholder="example@email.com"
+                   autocomplete="email" required>
+
+            <div class="invalid-feedback">
+              Please enter a valid email.
+            </div>
+          </div>
+
+          <!-- Confirmation -->
+          <div class="register-confirmation">
+            <div class="form-check">
+              <input type="checkbox" id="terms"
+                     class="form-check-input" required>
+
+              <label for="terms" class="form-check-label">
+                I confirm my attendance.
+              </label>
+
+              <div class="invalid-feedback">
+                Please check the confirmation box.
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer cc-register-footer">
+
+        <button type="button"
+                class="btn cc-register-cancel"
+                data-bs-dismiss="modal">
+          Cancel
+        </button>
+
+        <button type="submit"
+                class="btn btn-primary cc-register-submit"
+                form="register-form">
+          <i class="bi bi-check-lg me-1"></i>
+          Register
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade cc-event-modal" id="event-management-modal"
+     tabindex="-1" aria-labelledby="event-modal-title" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content cc-modal-content">
+
+      <div class="modal-header cc-modal-header">
+        <div>
+                    <span class="cc-modal-eyebrow">
+                        <i class="bi bi-calendar-event me-1"></i>
+                        EVENT MANAGEMENT
+                    </span>
+
+          <h4 class="modal-title" id="event-modal-title">
+            Add event
+          </h4>
+
+          <p class="cc-modal-subtitle mb-0">
+            Create or update your campus event details.
+          </p>
+        </div>
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body cc-modal-body">
+
+        <form id="event-management-form" class="cc-event-form" novalidate>
+
+          <!-- Title -->
+          <div class="mb-3">
+            <label for="event-title" class="form-label">
+              Event title
+            </label>
+
+            <input type="text" id="event-title"
+                   class="form-control" required>
+
+            <div class="invalid-feedback">
+              Please enter an event title.
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+
+            <!-- Category -->
+            <div class="col-12 col-md-6">
+              <label for="event-category" class="form-label">
+                Category
+              </label>
+
+              <input type="text" id="event-category"
+                     class="form-control" required>
+
+              <div class="invalid-feedback">
+                Please enter a category.
+              </div>
+            </div>
+
+            <!-- Capacity -->
+            <div class="col-12 col-md-6">
+              <label for="event-capacity" class="form-label">
+                Capacity
+              </label>
+
+              <input type="number" id="event-capacity"
+                     class="form-control" min="1" step="1" required>
+
+              <div class="invalid-feedback">
+                Please enter a positive whole number.
+              </div>
+            </div>
+
+            <!-- Date -->
+            <div class="col-12 col-md-6">
+              <label for="event-date" class="form-label">
+                Date and time
+              </label>
+
+              <input type="datetime-local" id="event-date"
+                     class="form-control" required>
+
+              <div class="invalid-feedback">
+                Please select a valid date and time.
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="col-12 col-md-6">
+              <label for="event-location" class="form-label">
+                Location
+              </label>
+
+              <input type="text" id="event-location"
+                     class="form-control" required>
+
+              <div class="invalid-feedback">
+                Please enter a location.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label for="event-description" class="form-label">
+              Description
+            </label>
+
+            <textarea id="event-description"
+                      class="form-control"
+                      rows="4" required></textarea>
+
+            <div class="invalid-feedback">
+              Please enter a description.
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="modal-footer cc-modal-footer">
+
+        <button type="button"
+                class="btn cc-modal-cancel"
+                data-bs-dismiss="modal">
+          Cancel
+        </button>
+
+        <button type="submit"
+                class="btn btn-primary cc-modal-save"
+                id="save-event-button"
+                form="event-management-form">
+          <i class="bi bi-check-lg me-1"></i>
+          Save event
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
